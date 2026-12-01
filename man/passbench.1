@@ -1,0 +1,48 @@
+.TH PASSBENCH 1 "2026-12-01" "Passbench 1.0.0" "User Commands"
+.SH NAME
+passbench \- privacy-focused typing practice benchmark
+.SH SYNOPSIS
+.B passbench
+.RI [ play ]
+.RI [ options ]
+.br
+.B passbench
+.I command
+.RI [ options ]
+.SH DESCRIPTION
+Passbench benchmarks typing of a dedicated practice phrase. Input is verified locally using salted scrypt. Incorrect attempts do not enter speed history. Never use an account password or other real credential.
+.SH COMMANDS
+.TP
+.B setup [--name NAME]
+Create a named phrase verifier.
+.TP
+.B stats, history, profiles
+Display locally stored performance information.
+.TP
+.B config [--theme auto|mono|ascii] [--profile NAME]
+View or update preferences.
+.TP
+.B export [--format json|csv] [--file PATH]
+Export statistics only.
+.TP
+.B reset
+Delete statistics after confirmation.
+.TP
+.B migrate
+Copy a legacy script verifier after explicit confirmation; original files are retained.
+.SH THEMES
+Themes are auto, amber, mono, and ascii. The ascii theme uses ASCII sparklines. NO_COLOR and dumb terminals disable color.
+.SH PLAY OPTIONS
+.TP
+.B --profile NAME
+Select a practice profile.
+.TP
+.B --attempts N
+End after N nonempty attempts.
+.TP
+.B --minutes N
+End after the requested session duration.
+.SH DATA
+Configuration is under $XDG_CONFIG_HOME/passbench-v1 and statistics under $XDG_STATE_HOME/passbench-v1. Defaults follow the XDG Base Directory convention. Scrypt verifiers are sensitive and are not encrypted at rest.
+.SH SEE ALSO
+.BR passbench (1)

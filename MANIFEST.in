@@ -1,0 +1,4 @@
+include install.sh install.py
+include LICENSE README.md SECURITY.md CONTRIBUTING.md CHANGELOG.md PKGBUILD
+recursive-include completions *
+recursive-include man *
